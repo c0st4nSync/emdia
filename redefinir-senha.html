@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Redefinir senha · EmDia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0; padding:0; background:#061C2C; color:#F3EEE3; font-family:'Space Mono', 'Courier New', monospace; font-size:16px; line-height:1.5;">
+
+  <!-- Pré-cabeçalho (aparece na caixa de entrada, some no e-mail aberto) -->
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0;">
+    Recebemos um pedido para redefinir sua senha no EmDia.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#061C2C;">
+    <tr>
+      <td align="center" style="padding:24px 16px;">
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
+
+          <!-- Título -->
+          <tr>
+            <td style="padding:8px 0 24px 0;">
+              <h1 style="margin:0; font-family:'Bowlby One', 'Arial Black', Arial, sans-serif; font-weight:400; font-size:32px; line-height:1.15; text-transform:uppercase; color:#F3EEE3;">
+                Redefinir<br>sua senha
+              </h1>
+            </td>
+          </tr>
+
+          <!-- Cartão -->
+          <tr>
+            <td style="background:#193347; border:1px solid #334B60; border-radius:14px; padding:24px;">
+
+              <p style="margin:0 0 16px 0; color:#F3EEE3;">
+                Oi! Recebemos um pedido para trocar a senha da sua conta no <strong>EmDia</strong>.
+              </p>
+
+              <p style="margin:0 0 24px 0; color:#F3EEE3;">
+                Toque no botão abaixo para escolher uma nova senha. Não foi você? Pode ignorar este e-mail, e a sua senha continua a mesma.
+              </p>
+
+              <!-- Botão -->
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto 24px auto;">
+                <tr>
+                  <td align="center" style="border-radius:14px; background:#F3EEE3;">
+                    <a href="{{ .ConfirmationURL }}"
+                       style="display:inline-block; min-width:44px; min-height:44px; padding:12px 24px; border-radius:14px; background:#F3EEE3; color:#061C2C; font-family:'Space Mono', 'Courier New', monospace; font-weight:700; font-size:16px; line-height:20px; text-decoration:none; text-align:center;">
+                      Criar nova senha
+                    </a>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="margin:0 0 8px 0; font-size:14px; color:#91A1B2;">
+                O botão não abre? Copie e cole este endereço no navegador:
+              </p>
+              <p style="margin:0; font-size:14px; word-break:break-all; color:#B7C7D6;">
+                {{ .ConfirmationURL }}
+              </p>
+
+            </td>
+          </tr>
+
+          <!-- Aviso -->
+          <tr>
+            <td style="padding:24px 4px 0 4px;">
+              <p style="margin:0 0 8px 0; font-size:14px; color:#91A1B2;">
+                <span aria-hidden="true">!</span> Por segurança, este link expira em 1 hora e só pode ser usado uma vez.
+              </p>
+              <p style="margin:0; font-size:14px; color:#91A1B2;">
+                Se você não pediu a troca, não precisa fazer mais nada.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Rodapé -->
+          <tr>
+            <td style="padding:32px 4px 0 4px; border-top:1px solid #334B60;">
+              <p style="margin:16px 0 0 0; font-size:14px; color:#91A1B2;">
+                EmDia
+              </p>
+              <p style="margin:8px 0 0 0; font-size:12px; color:#6C7F91;">
+                Enviado para {{ .Email }}.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

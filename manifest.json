@@ -1,0 +1,13 @@
+{
+  "name": "EmDia",
+  "short_name": "EmDia",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#061C2C",
+  "theme_color": "#061C2C",
+  "icons": [
+    { "src": "icone.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

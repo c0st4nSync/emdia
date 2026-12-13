@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="110" fill="#061C2C"/>
+  <g transform="translate(124 88) scale(1.1)" fill="none" stroke="#B7C7D6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M76 84C74 76 66 72 62 64c-7-4-8-13-1-18 7-14 22-24 40-24 10 0 19 3 25 9 7-6 16-1 13 8-1 3-3 5-6 6 5 11 4 25 1 38"/>
+    <path d="M62 47c6-5 13-3 12 3-2 6-10 5-12-3zM96 43v3M72 60c6 5 13 4 18-1"/>
+    <path d="M66 55l-32-7M65 61l-33 3M68 66l-26 14M91 55l20-6M92 61l22 2" stroke-width="3"/>
+    <path d="M74 84c18 8 41 8 62-1 5 7 6 17 3 25-21 10-47 10-68 1-3-9-2-18 3-25zM86 90l-1 19M101 92v20M116 91l2 20M129 88l3 18"/>
+    <path d="M73 111c-8 14-10 26-9 40M138 108c16 22 22 56 22 92l-2 24M68 183c-3 14-3 28 0 42"/>
+    <path d="M66 222c27 7 65 7 94 0l2 19c-29 9-69 9-98 0zM80 228v17M97 230v18M115 230v18M132 229v17M148 227v16"/>
+    <path d="M26 128c12-5 33-5 45 0l-2 47c-9 7-32 7-41 0zM29 130c11 4 28 4 39 0M27 138c-17-3-17 28 1 27"/>
+    <path d="M124 128c6 25-6 48-34 50l-20-2M72 150c11-8 27-7 28 2 0 6-9 6-17 6 11 0 13 11 2 12l-14 1"/>
+    <path d="M80 248c-2 12-8 19-20 22-8 3-6 10 3 10h27c8-1 7-9 1-10 8-4 12-11 14-21M126 249c0 12-3 21-12 26-6 5-2 10 6 9h24c10-2 12-9 14-18"/>
+    <path d="M159 218c10 30 30 49 70 56-18 9-49 12-71-2"/>
+    <path d="M44 114c-7-6 6-10 0-18M58 114c-6-6 7-10 1-18" stroke-width="4"/>
+  </g>
+  <text x="256" y="462" text-anchor="middle" font-family="Space Mono, ui-monospace, monospace" font-weight="700" font-size="58" letter-spacing="8" fill="#F3EEE3">EMDIA</text>
+</svg>

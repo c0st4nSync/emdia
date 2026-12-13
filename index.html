@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EmDia</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#061C2C">
+<link rel="apple-touch-icon" href="icone.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -58,6 +61,8 @@ input,select { width:100%; min-height:var(--tap); padding:var(--space-2) var(--s
 .status { display:inline-flex; align-items:center; gap:var(--space-2); font-weight:700; }
 .status--ok { color:var(--ok); } .status--warn { color:var(--warn); } .status--over { color:var(--over); }
 .otter { display:block; width:140px; height:auto; aspect-ratio:240/300; margin-inline:auto; color:var(--otter); flex:none; }
+.brand { display:flex; align-items:center; gap:var(--space-2); font-family:var(--font-body); font-weight:700; font-size:1.1rem; text-transform:uppercase; letter-spacing:.12em; line-height:1; }
+.logo-mark { width:26px; height:auto; aspect-ratio:240/300; color:var(--otter); flex:none; }
 
 /* ===== Login ===== */
 #login { min-height:100dvh; display:grid; place-content:center; justify-items:center; gap:var(--space-3); padding:var(--space-4); text-align:center; }
@@ -78,10 +83,21 @@ header .brand { font-family:var(--font-title); text-transform:uppercase; }
 header .btn { background:transparent; color:var(--text); border:1px solid var(--border); font-size:.8rem; }
 main { max-width:960px; margin-inline:auto; padding:var(--space-3) var(--space-3) 170px; }
 nav { position:fixed; inset:auto 0 0 0; z-index:5; display:flex; justify-content:space-between; background:var(--surface); border-top:1px solid var(--border); padding:var(--space-1) 2px calc(var(--space-1) + env(safe-area-inset-bottom)); }
-nav button { flex:1 0 auto; min-width:var(--tap); min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:none; border:0; border-radius:10px; color:var(--text-muted); font:400 .625rem var(--font-body); cursor:pointer; padding:0 1px; }
+nav button { flex:1 0 auto; min-width:var(--tap); min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; background:none; border:0; border-radius:10px; color:var(--text-muted); font:400 .75rem var(--font-body); cursor:pointer; padding:0 1px; }
 nav button span { font-size:1.15rem; line-height:1; }
 nav button[aria-current="page"] { color:var(--text); font-weight:700; box-shadow:inset 0 3px 0 var(--highlight); }
 .fab { position:fixed; right:var(--space-3); bottom:calc(76px + env(safe-area-inset-bottom)); z-index:6; box-shadow:var(--shadow); }
+.fab-calc { position:fixed; right:var(--space-3); bottom:calc(132px + env(safe-area-inset-bottom)); z-index:6; box-shadow:var(--shadow); }
+.calc-tabs { display:flex; gap:var(--space-2); margin-bottom:var(--space-3); }
+.calc-tabs button { flex:1; min-height:var(--tap); border:1px solid var(--border-input); border-radius:var(--radius); background:transparent; color:var(--text-muted); font:700 .9rem var(--font-body); cursor:pointer; }
+.calc-tabs button[aria-selected="true"] { background:var(--btn-bg); color:var(--btn-text); border-color:transparent; }
+.calc-visor { min-height:64px; display:flex; align-items:center; justify-content:flex-end; margin-bottom:var(--space-3); padding:var(--space-2) var(--space-3); border:1px solid var(--border); border-radius:var(--radius); background:var(--bg); font-size:1.5rem; font-weight:700; text-align:right; overflow-wrap:anywhere; }
+.calc-teclas { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--space-2); }
+.calc-teclas .btn { min-width:0; padding:0; font-size:1.1rem; }
+.calc-teclas .op { background:var(--btn2-bg); color:var(--btn2-text); }
+.calc-teclas .zero { grid-column:span 3; }
+.calc-res { font-size:1.1rem; font-weight:700; margin:var(--space-3) 0 0; }
+@media (min-width:900px) { .fab-calc { bottom:calc(var(--space-4) + 56px); right:var(--space-4); } }
 @media (min-width:900px) {
   #app { padding-left:220px; }
   nav { inset:0 auto 0 0; width:220px; flex-direction:column; justify-content:flex-start; gap:var(--space-1); border-top:0; border-right:1px solid var(--border); padding:var(--space-4) var(--space-2); }
@@ -148,7 +164,7 @@ a.btn { text-decoration:none; }
 .day.today { font-weight:700; background:var(--bg); }
 .day.busy { border:3px solid var(--highlight); }
 .day[aria-pressed="true"] { outline:3px solid var(--focus); }
-.day .status { gap:1px; font-size:.75rem; }
+.day .status { gap:1px; font-size:.875rem; }
 .status--wait { color:var(--text-muted); }
 .bar { height:10px; margin:var(--space-2) 0; overflow:hidden; border:1px solid var(--border-input); border-radius:6px; }
 .bar > div { height:100%; }
@@ -236,6 +252,7 @@ ul.list li.imp-row { display:block; }
     <p class="error" role="alert" id="login-error"></p>
     <button class="btn" id="enter">Entrar</button>
     <button type="button" class="btn btn--secondary" id="forgot">Esqueci minha senha</button>
+    <button type="button" class="btn btn--secondary" id="google">Entrar com Google</button>
     <div class="seg" role="radiogroup" aria-label="Perfil de teste">
       <label><input type="radio" name="role" value="admin" checked>Administrador</label>
       <label><input type="radio" name="role" value="member">Membro</label>
@@ -247,7 +264,7 @@ ul.list li.imp-row { display:block; }
 <!-- ===== App ===== -->
 <div id="app" hidden>
   <header>
-    <div><div class="brand">EmDia</div><div class="muted" id="who"></div></div>
+    <div><div class="brand"><svg class="logo-mark" viewBox="0 0 240 300" aria-hidden="true"><use href="#otter-base"/></svg>EmDia</div><div class="muted" id="who"></div></div>
     <button class="btn" data-act="theme" id="theme-btn"></button>
   </header>
   <nav aria-label="Principal"></nav>
@@ -265,6 +282,7 @@ ul.list li.imp-row { display:block; }
           <ul class="list" id="legend"></ul>
         </div>
         <div class="card" id="incomes"></div>
+        <div class="card" id="meta" hidden></div>
         <div class="card"><h2>Próximos vencimentos</h2><ul class="list" id="bills"></ul></div>
         <div class="card"><h2>Últimos gastos</h2><ul class="list" id="recent"></ul></div>
       </div>
@@ -300,17 +318,20 @@ ul.list li.imp-row { display:block; }
       <div class="grid">
         <button class="btn btn--secondary wide" data-go="mais">← Voltar</button>
         <form class="card" id="settings"></form>
+        <div class="card" id="membros"></div>
         <div class="card" id="privacy"></div>
         <button class="btn btn--secondary wide" data-act="import">Importar Excel / CSV</button>
         <button class="btn wide" data-act="logout">Sair / trocar perfil</button>
       </div>
     </section>
   </main>
+  <button class="btn btn--secondary fab-calc" data-act="calc" id="fab-calc">Calculadora</button>
   <button class="btn fab" data-act="expense" id="fab">+ Gasto</button>
 </div>
 
 <dialog id="dlg" aria-labelledby="dlg-title"></dialog>
 <dialog id="viewer" aria-labelledby="viewer-title"></dialog>
+<dialog id="calc" aria-labelledby="calc-title"></dialog>
 <div class="card" id="toast" role="status" hidden></div>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -396,7 +417,8 @@ if (STATE?.version !== 2) STATE = seed();
 // Campos da Etapa 3: completa o que faltar sem tocar no resto.
 const normalize = st => Object.assign(st, {settings:{startDay:1, base:'atual', rate:10, notify:true, ...st.settings}, limits:st.limits || {}, ignored:st.ignored || {}, rules:st.rules || {}, imports:st.imports || []});
 normalize(STATE);
-const save = () => DEMO ? saveLocal() : cloudSave();
+let leaving = false;  // true ao excluir a conta: não grava mais nada
+const save = () => leaving ? true : DEMO ? saveLocal() : cloudSave();
 const saveLocal = () => { try { localStorage.setItem(KEY, JSON.stringify(STATE)); return true; } catch { toast('Não deu para salvar neste aparelho.'); return false; } };
 
 /* ===== Supabase: cada coleção do STATE vira uma tabela ===== */
@@ -420,7 +442,8 @@ const MAP = {
   suggestions: {key:['chave'], admin:true, rows: () => Object.entries(STATE.ignored).map(([chave, v]) => ({chave, estado: v === 'aceita' ? 'aceita' : 'ignorada'}))}
 };
 const rowKey = (m, r) => m.key.map(k => r[k]).join('|');
-const budgetRow = () => ({inicio_mes:STATE.settings.startDay, base_limite:STATE.settings.base, meta_economia:STATE.settings.rate});
+const budgetRow = () => ({inicio_mes:STATE.settings.startDay, base_limite:STATE.settings.base, meta_economia:STATE.settings.rate,
+  meta_nome:STATE.settings.goalName || null, meta_valor_centavos:STATE.settings.goalValue || 0});
 const prefsRow = () => ({theme:STATE.theme, notify:STATE.settings.notify, notified:STATE.notified});
 const snapshot = () => Object.assign(Object.fromEntries(Object.entries(MAP).map(([t, m]) => [t, new Map(m.rows().map(r => [rowKey(m, r), JSON.stringify(r)]))])),
   {budget:JSON.stringify(budgetRow()), prefs:JSON.stringify(prefsRow())});
@@ -472,7 +495,8 @@ async function loadCloud() {
   const d = Object.fromEntries(Object.keys(MAP).map((t, i) => [t, lists[i]])), p = ME.preferencias || {};
   const att = id => d.attachments.filter(a => a.expense_id === id).map(a => ({id:a.id, name:a.nome, type:a.tipo, size:a.tamanho, path:a.storage_path}));
   STATE = normalize({version:2, role:ME.role, me:ME.id, theme:p.theme || 'dark', notified:p.notified || {},
-    settings:{startDay:house.inicio_mes, base:house.base_limite, rate:house.meta_economia, notify:p.notify ?? true},
+    settings:{startDay:house.inicio_mes, base:house.base_limite, rate:house.meta_economia, notify:p.notify ?? true,
+      goalName:house.meta_nome || '', goalValue:Number(house.meta_valor_centavos || 0)},
     members: people.map(x => ({id:x.id, name:x.nome, role:x.role})),
     categories: d.categories.map(c => ({id:c.id, name:c.nome, icon:c.icone, color:c.cor, archived:c.arquivada})),
     incomes: d.incomes.map(i => ({id:i.id, desc:i.descricao, value:Number(i.valor_centavos), type:i.tipo, date:i.data, ...fromImportCols(i),
@@ -600,7 +624,8 @@ function renderLists() {
   const s = summary();
   const incomes = [...s.fixed, ...s.bonus];
   $('#incomes').innerHTML = `<div class="row"><h2>Receitas do mês</h2><button class="btn small-btn" data-act="income">+ Receita</button></div>
-    <ul class="list">${incomes.map(i => `<li><div class="grow">${esc(i.desc)}<div class="muted">${i.type === 'fixa' ? 'Fixa' : 'Bônus/Variável → ' + (i.dest === 'meta' ? 'Meta de Economia' : 'Saldo Livre')}</div></div><span class="money">${brl(i.value)}</span></li>`).join('') || '<li class="muted">Nenhuma receita neste mês.</li>'}</ul>
+    <ul class="list">${incomes.map(i => `<li><div class="grow">${esc(i.desc)}<div class="muted">${i.type === 'fixa' ? 'Fixa' : 'Bônus/Variável → ' + (i.dest === 'meta' ? 'Meta de Economia' : 'Saldo Livre')}</div></div><span class="money">${brl(i.value)}</span>
+      <button class="btn btn--secondary small-btn" data-act="inc-edit" data-id="${esc(i.id)}" aria-label="Editar ${esc(i.desc)}">✎</button></li>`).join('') || '<li class="muted">Nenhuma receita neste mês.</li>'}</ul>
     <p class="muted">Limite do mês: <span class="money">${brl(s.limit)}</span> (${STATE.settings.base === 'media' ? 'média das fixas' : 'fixas'} menos ${STATE.settings.rate}% de meta)${s.extra ? ` + ${brl(s.extra)} de bônus só neste mês` : ''}.</p>`;
 
   const today = iso(new Date());
@@ -610,6 +635,16 @@ function renderLists() {
   const recent = STATE.expenses.filter(x => x.date <= today).reverse().sort((a,b) => b.date.localeCompare(a.date)).slice(0,5);
   $('#recent').innerHTML = recent.map(x => item(cat(x.categoryId), title(x), `${br(x.date)} · ${memberName(x.memberId)}`, x.value)).join('')
     || '<li class="muted">Mês novinho em folha. Que tal anotar o primeiro gasto?</li>';
+
+  // Meta de economia: o que já foi guardado em bônus com destino "Meta" (todos os meses).
+  const goal = STATE.settings.goalName, target = STATE.settings.goalValue || 0;
+  const saved = sum(STATE.incomes.filter(i => i.type === 'bonus' && i.dest === 'meta'));
+  const share = target ? Math.min(100, saved / target * 100) : 0;
+  $('#meta').hidden = !goal || !target;
+  $('#meta').innerHTML = `<h2>Meta: ${esc(goal)}</h2>
+    <p>Juntou <span class="money">${brl(saved)}</span> de ${brl(target)}</p>
+    <div class="bar" role="progressbar" aria-label="Meta ${esc(goal)}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(share)}" aria-valuetext="${Math.round(share)}%"><div style="width:${share}%;background:var(--chart-1)"></div></div>
+    <p class="muted">${saved >= target ? '✦ Meta batida! A casa economizou ' + brl(saved) + '.' : 'Faltam ' + brl(target - saved) + '. Bônus com destino “Meta” entram aqui.'}</p>`;
 }
 
 function renderCategories() {
@@ -627,7 +662,7 @@ function render() {
   const admin = STATE.role === 'admin';
   $('#who').textContent = (STATE.me ? memberName(STATE.me) + ' · ' : '') + (admin ? 'Perfil: Administrador' : 'Perfil: Membro');
   renderLists(); renderCategories(); renderHome(); renderFilters(); renderExpenses(); renderCalendar();
-  renderLimits(); renderStats(); renderSettings(); renderImports();
+  renderLimits(); renderStats(); renderSettings(); renderImports(); renderMembers();
 }
 
 /* ===== Navegação ===== */
@@ -812,14 +847,14 @@ function expenseDialog(x) {
     moneyField(x?.value) + dateField(x?.date) + catSelect(x?.categoryId) +
     field('Descrição (opcional)','desc',`maxlength="60" value="${esc(x?.desc || '')}"`) +
     select('Forma de pagamento','pay', PAY.map(p => [p,p]), x ? x.pay : 'Dinheiro') +
-    (x ? '' : `<div id="parc" hidden>${select('Parcelas','total', Array.from({length:24}, (_,i) => [String(i+1), i ? `${i+1}x` : 'À vista']))}<p class="muted">Informe o valor total da compra.</p></div>`) +
+    (x ? '' : `<div id="parc">${select('Parcelas','total', Array.from({length:24}, (_,i) => [String(i+1), i ? `${i+1}x` : 'À vista']))}<p class="muted">Informe o valor total da compra.</p></div>`) +
     select('Quem gastou','memberId', members.map(m => [m.id, m.name]), x?.memberId || STATE.me) +
     pickerHtml() +
     (x ? '<p><button type="button" class="btn btn--secondary" data-del>🗑 Excluir gasto</button></p>' : ''),
     'Salvar', async d => {
       const error = validate(d, false); if (error) return error;
       if (picker.busy()) return WAIT_FILE;
-      const total = d.pay === 'Crédito' ? Number(d.total || 1) : 1; delete d.total;
+      const total = Number(d.total || 1); delete d.total;
       if (d.value < total) return 'Valor pequeno demais para tantas parcelas.';
       let att;
       try { att = await picker.commit(); } catch { return SAVE_FILE_ERROR; }
@@ -831,9 +866,7 @@ function expenseDialog(x) {
       toast(`Anotado! ${brl(d.value)} em ${cat(d.categoryId).name}.`);
     });
   picker = attachPicker(x?.att);
-  const pay = $('#dlg [name=pay]');
-  if (!x) pay.onchange = () => $('#parc').hidden = pay.value !== 'Crédito';
-  else $('#dlg [data-del]').onclick = () => { $('#dlg').close(); deleteExpense(x); };
+  if (x) $('#dlg [data-del]').onclick = () => { $('#dlg').close(); deleteExpense(x); };
 }
 
 function deleteExpense(x) {
@@ -1104,19 +1137,26 @@ const refresh = async () => {
 document.addEventListener('visibilitychange', refresh);
 setInterval(refresh, 60 * 60 * 1000);
 
-function incomeDialog() {
-  openDialog('Nova receita',
-    moneyField() + field('Descrição','desc','maxlength="60"') +
-    select('Tipo','type', [['fixa','Fixa (repete todo mês)'],['bonus','Bônus/Variável']]) +
-    `<div id="dest" hidden>${select('Destino','dest', [['meta','Meta de Economia'],['livre','Saldo Livre']])}</div>` +
-    dateField(), 'Salvar', d => {
+function incomeDialog(inc) {
+  openDialog(inc ? 'Editar receita' : 'Nova receita',
+    moneyField(inc?.value) + field('Descrição','desc',`maxlength="60" value="${esc(inc?.desc || '')}"`) +
+    select('Tipo','type', [['fixa','Fixa (repete todo mês)'],['bonus','Bônus/Variável']], inc?.type || 'fixa') +
+    `<div id="dest" ${inc?.type === 'bonus' ? '' : 'hidden'}>${select('Destino','dest', [['meta','Meta de Economia'],['livre','Saldo Livre']], inc?.dest || 'meta')}</div>` +
+    dateField(inc?.date) +
+    (inc ? '<p><button type="button" class="btn btn--secondary" data-del>🗑 Excluir receita</button></p>' : ''), 'Salvar', d => {
       const error = validate(d); if (error) return error;
       if (d.type === 'fixa') delete d.dest;
+      if (inc) { delete inc.dest; Object.assign(inc, d); return toast('Receita atualizada.'); }
       STATE.incomes.push({id:uid(), ...d});
       toast(d.type === 'fixa' ? 'Receita fixa registrada. O limite do mês já foi atualizado.' : 'Bônus registrado! Ele não aumenta o limite do mês que vem.');
     });
   const type = $('#dlg [name=type]');
   type.onchange = () => $('#dest').hidden = type.value !== 'bonus';
+  if (inc) $('#dlg [data-del]').onclick = () => { $('#dlg').close(); deleteIncome(inc); };
+}
+function deleteIncome(inc) {
+  openDialog('Excluir receita', `<p>Excluir “${esc(inc.desc)}” de ${brl(inc.value)}? Não dá para desfazer.</p>`, 'Excluir',
+    () => { STATE.incomes = STATE.incomes.filter(x => x !== inc); });
 }
 
 function categoryDialog(c) {
@@ -1377,12 +1417,43 @@ function renderSettings() {
     <label>Início do mês financeiro (dia)<select name="startDay" ${off}>${opts(Array.from({length:28}, (_,i) => [i+1, i+1]), c.startDay)}</select></label>
     <label>Base do limite<select name="base" ${off}>${opts([['atual','Renda fixa atual'],['media','Média de 3 meses']], c.base)}</select></label>
     <label>Meta de economia (%)<input name="rate" type="number" inputmode="numeric" min="0" max="90" step="1" value="${c.rate}" ${off}></label>
+    <label>Nome da meta (ex.: Viagem)<input name="goalName" maxlength="40" value="${esc(c.goalName || '')}" ${off}></label>
+    <label>Valor da meta (R$)<input name="goalValue" inputmode="decimal" placeholder="0,00" value="${c.goalValue ? centsIn(c.goalValue) : ''}" ${off}></label>
     <label>Notificações<select name="notify">${opts([['1','Ligadas'],['0','Desligadas']], c.notify ? '1' : '0')}</select></label>
     <label>Tema<select name="theme">${opts([['dark','Escuro'],['light','Claro']], STATE.theme)}</select></label>
     ${c.notify ? notifyButton() : ''}`;
   $('#privacy').innerHTML = `<h2>Privacidade</h2><div class="stack"><button class="btn btn--secondary" data-act="export-all">Exportar todos os dados (JSON)</button>
+    <button class="btn" data-act="delete-account">Excluir minha conta</button>
     ${isAdmin() ? '<button class="btn btn--secondary" data-act="wipe">Limpar dados</button>' + (DEMO ? '<button class="btn btn--secondary" data-act="reset">Restaurar dados de exemplo</button>' : '') : '<p class="muted">Só administradores apagam os dados.</p>'}</div>`;
 }
+// Nomes: cada um troca o próprio nome na nuvem; no aparelho (demonstração), todos.
+function renderMembers() {
+  $('#membros').innerHTML = `<h2>Membros</h2><p class="muted">${DEMO ? 'Neste aparelho dá para trocar todos os nomes.' : 'Cada um troca o próprio nome.'}</p>` +
+    STATE.members.map(m => `<label>Nome${m.id === STATE.me ? ' (você)' : ''}<input data-member="${esc(m.id)}" maxlength="30" value="${esc(m.name)}" ${!DEMO && m.id !== STATE.me ? 'disabled' : ''}></label>`).join('');
+}
+$('#membros').onchange = ev => {
+  const m = STATE.members.find(x => x.id === ev.target.dataset.member), nome = ev.target.value.trim().slice(0, 30);
+  if (!m || !nome) return render();
+  m.name = nome;
+  if (DEMO) save();
+  else saving = saving.then(() => ok(sb.from('profiles').update({nome}).eq('id', m.id))).catch(() => toast('Não deu para salvar o nome na nuvem.'));
+  render();
+};
+
+// Excluir a conta: no aparelho apaga os dados locais; na nuvem, chama a função excluir_minha_conta.
+function deleteAccount() {
+  openDialog('Excluir minha conta', `<p>Apagar seu acesso${DEMO ? ' e os dados deste aparelho' : ''}? Os dados da casa continuam para os outros membros. Não dá para desfazer.</p>`, 'Excluir conta', async () => {
+    if (DEMO) {
+      leaving = true; localStorage.removeItem(KEY); indexedDB.deleteDatabase(KEY);
+      setTimeout(() => location.reload(), 50);
+      return;
+    }
+    const {error} = await sb.rpc('excluir_minha_conta');
+    if (error) return 'Não deu para excluir agora. Tente de novo em alguns minutos.';
+    leaving = true; await sb.auth.signOut(); location.reload();
+  });
+}
+
 async function exportAll() {
   const toUrl = blob => new Promise((ok, fail) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => fail(r.error); r.readAsDataURL(blob); });
   const attachments = {};
@@ -1405,6 +1476,115 @@ function wipeData() {
   });
 }
 
+/* ===== Calculadora (conta rápida e parcelas) ===== */
+// Avalia + − × ÷ com precedência, sem eval. Lança erro se a conta estiver incompleta.
+function calcEval(txt) {
+  const tk = txt.replace(/−/g,'-').replace(/×/g,'*').replace(/÷/g,'/').replace(/,/g,'.').match(/\d+(?:\.\d+)?|[-+*/]/g) || [];
+  let i = 0;
+  const peek = () => tk[i];
+  const fator = () => {
+    const t = tk[i++];
+    if (t === '-') return -fator();
+    if (t === undefined || !/^\d/.test(t)) throw new Error('incompleta');
+    return parseFloat(t);
+  };
+  const termo = () => {
+    let v = fator();
+    while (peek() === '*' || peek() === '/') {
+      const op = tk[i++], r = fator();
+      if (op === '/' && r === 0) throw new Error('divisão por zero');
+      v = op === '*' ? v * r : v / r;
+    }
+    return v;
+  };
+  const soma = () => {
+    let v = termo();
+    while (peek() === '+' || peek() === '-') {
+      const op = tk[i++], r = termo();
+      v = op === '+' ? v + r : v - r;
+    }
+    return v;
+  };
+  if (!tk.length) throw new Error('vazia');
+  const v = soma();
+  if (i !== tk.length) throw new Error('incompleta');
+  return Number(v.toFixed(10));
+}
+function openCalc() {
+  const d = $('#calc');
+  const k = (label, cls = '') => `<button type="button" class="btn ${cls}" data-k="${label}">${label}</button>`;
+  d.innerHTML = `<form novalidate><h3 id="calc-title">Calculadora</h3>
+    <div class="calc-tabs" role="tablist" aria-label="Tipo de cálculo">
+      <button type="button" role="tab" id="tab-simples" aria-selected="true" aria-controls="p-simples" data-tab="simples">Simples</button>
+      <button type="button" role="tab" id="tab-parcelas" aria-selected="false" aria-controls="p-parcelas" data-tab="parcelas" tabindex="-1">Parcelas</button>
+    </div>
+    <section id="p-simples" role="tabpanel" aria-labelledby="tab-simples">
+      <div class="calc-visor" id="calc-visor" aria-live="polite">0</div>
+      <div class="calc-teclas">${k('C','op')}${k('⌫','op')}${k('÷','op')}${k('×','op')}${k('7')}${k('8')}${k('9')}${k('−','op')}${k('4')}${k('5')}${k('6')}${k('+','op')}${k('1')}${k('2')}${k('3')}${k('=')}${k('0','zero')}${k(',')}</div>
+    </section>
+    <section id="p-parcelas" role="tabpanel" aria-labelledby="tab-parcelas" hidden>
+      <label>Valor total (R$)<input id="pc-total" inputmode="decimal" placeholder="0,00" autocomplete="off"></label>
+      <label>Número de parcelas<input id="pc-n" inputmode="numeric" placeholder="10" autocomplete="off"></label>
+      <p class="calc-res" id="pc-res" aria-live="polite"></p>
+    </section>
+    <div class="row"><button type="button" class="btn btn--secondary" data-close>Fechar</button></div>
+  </form>`;
+  d.querySelector('[data-close]').onclick = () => d.close();
+
+  // Abas
+  d.querySelectorAll('[role=tab]').forEach(tab => tab.onclick = () => {
+    d.querySelectorAll('[role=tab]').forEach(t => { const on = t === tab; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    d.querySelector('#p-simples').hidden = tab.dataset.tab !== 'simples';
+    d.querySelector('#p-parcelas').hidden = tab.dataset.tab !== 'parcelas';
+  });
+
+  // Conta rápida
+  let expr = '';
+  const visor = d.querySelector('#calc-visor');
+  const mostra = () => visor.textContent = expr || '0';
+  d.querySelector('.calc-teclas').onclick = ev => {
+    const b = ev.target.closest('[data-k]');
+    if (!b) return;
+    const key = b.dataset.k, last = expr.slice(-1), ehOp = '+−×÷'.includes(key);
+    if (key === 'C') expr = '';
+    else if (key === '⌫') expr = expr.slice(0, -1);
+    else if (key === '=') {
+      try { expr = String(calcEval(expr)).replace('.', ','); }
+      catch { visor.textContent = 'Conta inválida'; return; }
+    }
+    else if (ehOp) {
+      if (!expr && key !== '−') return;
+      if (last && '+−×÷'.includes(last)) expr = expr.slice(0, -1);
+      expr += key;
+    }
+    else if (key === ',') {
+      const seg = expr.split(/[+−×÷]/).pop();
+      if (seg.includes(',')) return;
+      expr += (seg ? '' : '0') + ',';
+    }
+    else expr += key;
+    mostra();
+  };
+
+  // Parcelas
+  const pTotal = d.querySelector('#pc-total'), pN = d.querySelector('#pc-n'), pRes = d.querySelector('#pc-res');
+  const parcelas = () => {
+    let s = pTotal.value.trim();
+    s = s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s;
+    const total = parseFloat(s), n = parseInt(pN.value, 10);
+    if (!(total > 0) || !(n >= 1)) { pRes.textContent = 'Informe o valor total e o número de parcelas.'; return; }
+    const T = Math.round(total * 100), base = Math.floor(T / n), ultima = T - base * (n - 1);
+    const cada = base === ultima
+      ? `Cada parcela: ${brl(base)}`
+      : `${n - 1} parcelas de ${brl(base)} e a última de ${brl(ultima)}`;
+    pRes.innerHTML = `${cada}<br>Total: ${brl(T)}`;
+  };
+  pTotal.oninput = parcelas;
+  pN.oninput = parcelas;
+
+  d.showModal();
+}
+
 /* ===== Eventos ===== */
 document.addEventListener('click', ev => {
   const el = ev.target.closest('[data-go],[data-act]');
@@ -1424,8 +1604,9 @@ document.addEventListener('click', ev => {
     'tip-accept': () => { const t = suggestions().find(x => x.key === el.dataset.key); if (!isAdmin() || !t) return; Object.assign(STATE.limits[curKey()], t.changes); STATE.ignored[t.key] = 'aceita'; save(); render(); toast('Limite ajustado.'); },
     'tip-ignore': () => { if (!isAdmin()) return; STATE.ignored[el.dataset.key] = true; save(); render(); },
     'stat-cat': () => categoryDetail(el.dataset.id),
-    csv: exportCsv, pdf: exportPdf, 'export-all': exportAll, wipe: () => { if (isAdmin()) wipeData(); },
+    csv: exportCsv, pdf: exportPdf, 'export-all': exportAll, wipe: () => { if (isAdmin()) wipeData(); }, 'delete-account': deleteAccount,
     expense: () => expenseDialog(),
+    calc: () => openCalc(),
     import: openImport, 'imp-undo': () => undoImport(el.dataset.id),
     'exp-edit': () => { const x = STATE.expenses.find(e => e.id === el.dataset.id); if (x) expenseDialog(x); },
     'bill-new': () => billDialog(),
@@ -1436,7 +1617,8 @@ document.addEventListener('click', ev => {
     'cal-view': () => { calView = el.dataset.view; renderCalendar(); },
     'cal-day': () => { calDay = el.dataset.day; renderCalendar(); },
     notify: async () => { await Notification.requestPermission(); render(); remind(); },
-    income: incomeDialog,
+    income: () => incomeDialog(),
+    'inc-edit': () => incomeDialog(STATE.incomes.find(x => x.id === el.dataset.id)),
     'cat-new': () => categoryDialog(),
     'cat-edit': () => categoryDialog(c),
     'cat-archive': () => { c.archived = !c.archived; save(); render(); },
@@ -1455,7 +1637,12 @@ async function startCloud() {
   catch (e) { console.error(e); loginError(e.message === 'sem casa' ? 'Seu usuário ainda não está ligado à casa. Fale com um administrador.' : 'Não deu para carregar os dados da casa. Confira a internet e tente de novo.'); }
   busyEnter(false);
 }
-$('#real-login').hidden = $('#forgot').hidden = DEMO;
+$('#real-login').hidden = $('#forgot').hidden = $('#google').hidden = DEMO;
+// Google: só na nuvem, e precisa estar ligado em Supabase > Authentication > Providers.
+$('#google').onclick = async () => {
+  const {error} = await sb.auth.signInWithOAuth({provider:'google', options:{redirectTo: location.origin + location.pathname}});
+  if (error) loginError('Não deu para entrar com o Google agora. Tente de novo.');
+};
 $('#login .seg').hidden = $('#demo-note').hidden = !DEMO;
 $('#login-form').onsubmit = async ev => {
   ev.preventDefault();
@@ -1513,6 +1700,8 @@ $('#settings').onchange = async ev => {
   else if (name === 'base') STATE.settings.base = value;
   else if (name === 'startDay') STATE.settings.startDay = Number(value);
   else if (name === 'rate') STATE.settings.rate = Math.min(90, Math.max(0, Math.round(Number(value) || 0)));
+  else if (name === 'goalName') STATE.settings.goalName = value.trim().slice(0, 40);
+  else if (name === 'goalValue') STATE.settings.goalValue = Math.max(0, parseMoney(value) || 0);
   save(); render();
   $(`#settings [name=${name}]`).focus();
   if (name === 'notify' && STATE.settings.notify && window.Notification?.permission === 'default') { await Notification.requestPermission(); render(); }
